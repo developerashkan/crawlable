@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- GitHub social preview, 1280×640. Render: dart run tool/social/render.dart -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ink: #171717; --body: #4d4d4d; --mute: #888888;
+    --hairline: #ebebeb; --canvas: #ffffff; --canvas-soft: #fafafa; --canvas-soft-2: #f5f5f5;
+    --link: #0070f3; --ok: #0a7a3d; --err: #d10000;
+    --sans: Inter, "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+    --shadow: 0 0 0 1px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.04), 0 12px 24px -6px rgba(0,0,0,.08);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; background: var(--canvas-soft); color: var(--ink); font-family: var(--sans); }
+  body {
+    background-image:
+      linear-gradient(var(--hairline) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+  }
+  .fade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 30% 50%, rgba(250,250,250,1) 35%, rgba(250,250,250,.72) 100%); }
+  .left { position: absolute; left: 80px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font: 14px/20px var(--mono); color: var(--mute); letter-spacing: .08em; text-transform: uppercase; }
+  .eyebrow b { color: var(--ink); font-weight: 400; }
+  h1 { font-size: 96px; line-height: 96px; font-weight: 600; letter-spacing: -5px; margin-top: 18px; }
+  h1 span { color: var(--link); }
+  p { font-size: 26px; line-height: 36px; color: var(--body); letter-spacing: -.4px; margin-top: 22px; max-width: 520px; }
+  p strong { color: var(--ink); font-weight: 500; }
+  .cmd { display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding: 0 22px; height: 56px; border-radius: 100px;
+         background: var(--ink); color: #fff; font: 19px/56px var(--mono); width: max-content; }
+  .cmd i { color: #8f8f8f; font-style: normal; }
+  .meta { margin-top: 20px; font: 14px/20px var(--mono); color: var(--mute); }
+
+  .right { position: absolute; right: 72px; top: 64px; width: 500px; height: 512px; }
+  .card { position: absolute; background: var(--canvas); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--hairline);
+          font: 13px/18px var(--mono); color: var(--mute); }
+  .head b { font: 500 14px/18px var(--sans); color: var(--ink); letter-spacing: -.2px; }
+  pre { font: 15px/25px var(--mono); padding: 14px 18px; color: var(--body); white-space: pre; }
+  .t { color: var(--ink); } .a { color: var(--link); } .x { color: var(--mute); }
+
+  .code { left: 0; top: 0; width: 500px; }
+  .preview { left: 60px; top: 300px; width: 440px; }
+  .preview img { display: block; width: 100%; height: 132px; object-fit: cover; object-position: 0 40%; border-bottom: 1px solid var(--hairline); }
+  .preview .body { padding: 14px 18px 16px; }
+  .preview .site { font: 12px/16px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+  .preview .title { font-size: 19px; line-height: 26px; font-weight: 600; letter-spacing: -.4px; margin-top: 4px; }
+  .preview .desc { font-size: 15px; line-height: 21px; color: var(--body); margin-top: 3px; }
+  .chip { position: absolute; left: 18px; top: 268px; font: 13px/18px var(--mono); color: var(--ok); background: var(--canvas);
+          border-radius: 100px; padding: 5px 12px; box-shadow: var(--shadow); }
+</style>
+</head>
+<body>
+<div class="fade"></div>
+
+<div class="left">
+  <div class="eyebrow"><b>Flutter web</b> · SEO · link previews · AI crawlers</div>
+  <h1>crawlable<span>.</span></h1>
+  <p>Every route of your Flutter web app, prerendered to <strong>real HTML</strong> that Google, link previews and AI crawlers can read.</p>
+  <div class="cmd"><i>$</i> dart run crawlable build</div>
+  <div class="meta">MIT · from Flutter's own semantics tree · Open Graph · JSON-LD · sitemap</div>
+</div>
+
+<div class="right">
+  <div class="card code">
+    <div class="head"><b>build/web/menu/index.html</b><span>view-source</span></div>
+<pre><span class="t">&lt;title&gt;</span>Menu · Sunday Bakery<span class="t">&lt;/title&gt;</span>
+<span class="t">&lt;meta</span> property=<span class="a">"og:image"</span> content=<span class="a">"…/og.png"</span><span class="t">&gt;</span>
+<span class="t">&lt;main&gt;</span>
+  <span class="t">&lt;h1&gt;</span>Menu<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;ul&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> href=<span class="a">"/menu/dark-rye"</span><span class="t">&gt;</span>Dark rye…
+    <span class="t">&lt;li&gt;&lt;a</span> href=<span class="a">"/menu/cardamom-bun"</span><span class="t">&gt;</span>…
+<span class="x">  …</span></pre>
+  </div>
+  <div class="chip">✓ 8 pages · 0 JavaScript needed</div>
+  <div class="card preview">
+    <img src="../../example/web/images/og.png" alt="">
+    <div class="body">
+      <div class="site">sunday-bakery.example</div>
+      <div class="title">Menu · Sunday Bakery</div>
+      <div class="desc">Sourdough, rye, buns and pastries baked today, with prices.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
