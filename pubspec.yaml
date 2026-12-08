@@ -1,0 +1,35 @@
+name: crawlable
+description: >-
+  Make Flutter web apps readable by Google, social link previews and AI
+  crawlers. Prerenders every route to real semantic HTML from your app's own
+  semantics tree, with meta tags, Open Graph, JSON-LD and a sitemap.
+version: 0.1.0
+repository: https://github.com/developerashkan/crawlable
+issue_tracker: https://github.com/developerashkan/crawlable/issues
+topics:
+  - seo
+  - web
+  - prerender
+  - html
+  - accessibility
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  args: ^2.6.0
+  flutter:
+    sdk: flutter
+  web: ^1.1.0
+  yaml: ^3.1.2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+executables:
+  crawlable:
+
+flutter:

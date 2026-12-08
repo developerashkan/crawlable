@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- The README hero. tool/hero/render.dart opens this page, calls
+     setFrame(t) for each frame and captures it. Content mirrors real
+     output of `crawlable build` on the example app (menu page). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ink: #171717; --body: #4d4d4d; --mute: #888888;
+    --hairline: #ebebeb; --canvas: #ffffff; --canvas-soft: #fafafa; --canvas-soft-2: #f5f5f5;
+    --link: #0070f3; --error: #ee0000; --ok: #0a7a3d;
+    --sans: Inter, "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+    --shadow: 0 0 0 1px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.04), 0 8px 16px -4px rgba(0,0,0,.04);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; background: var(--canvas-soft); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+  .wrap { padding: 44px 56px 0; }
+  .eyebrow { font: 12px/16px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+  h1 { font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -1.8px; margin-top: 10px; }
+  h1 span { color: var(--body); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+  .card { background: var(--canvas); border-radius: 12px; box-shadow: var(--shadow); height: 452px; display: flex; flex-direction: column; overflow: hidden; }
+  .head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--hairline); }
+  .head b { font-size: 14px; font-weight: 500; letter-spacing: -.28px; }
+  .url { font: 12px/16px var(--mono); color: var(--mute); }
+  pre { font: 13px/20px var(--mono); padding: 16px 20px; color: var(--body); white-space: pre; flex: 1; overflow: hidden; }
+  pre .t { color: var(--ink); }
+  pre .a { color: var(--link); }
+  pre .c { color: var(--mute); }
+  .line { opacity: 0; transform: translateY(4px); transition: none; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+  .line.on { opacity: 1; transform: none; }
+  .foot { display: flex; gap: 18px; padding: 12px 20px; border-top: 1px solid var(--hairline); background: var(--canvas-soft); font: 12px/16px var(--mono); color: var(--body); }
+  .bad { color: var(--error); }
+  .good { color: var(--ok); }
+  .term { position: absolute; left: 56px; right: 56px; bottom: 40px; height: 0; }
+  .terminal { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">What Google, link previews and AI crawlers read</div>
+  <h1>Flutter web, made readable. <span>One command.</span></h1>
+  <div class="grid">
+    <div class="card">
+      <div class="head"><b>flutter build web</b><span class="url">view-source:/menu</span></div>
+<pre><span class="c">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;base</span> href=<span class="a">"/"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> name=<span class="a">"description"</span>
+        content=<span class="a">"A new Flutter project."</span><span class="t">&gt;</span>
+  <span class="t">&lt;title&gt;</span>crawlable_example<span class="t">&lt;/title&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body&gt;</span>
+  <span class="t">&lt;script</span> src=<span class="a">"flutter_bootstrap.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+      <div class="foot"><span class="bad">0 words</span><span class="bad">0 links</span><span class="bad">no &lt;h1&gt;</span><span class="bad">same title on every page</span></div>
+    </div>
+    <div class="card">
+      <div class="head"><b id="rtitle">dart run crawlable build</b><span class="url">view-source:/menu</span></div>
+      <pre id="out"></pre>
+      <div class="foot" id="stats"><span>…</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  const T = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const tag = (s) => `<span class="t">${T(s)}</span>`;
+  // [kind, text] kinds: term = terminal line, html = output line
+  const term = [
+    ['$ dart run crawlable build', 'c'],
+    ['Prerendering  http://127.0.0.1:53833/', 'c'],
+    ['  ✓ /            110 words, 8 links', 'g'],
+    ['  ✓ /menu         92 words, 8 links', 'g'],
+    ['  ✓ /story       106 words, 4 links', 'g'],
+    ['  ✓ /fa           68 words, 5 links', 'g'],
+    ['  ✓ /menu/dark-rye 66 words, 4 links', 'g'],
+    ['  … 3 more', 'c'],
+    ['8 pages prerendered · sitemap.xml · robots.txt', 'g'],
+  ];
+  const html = [
+    '<title>Menu · Sunday Bakery</title>',
+    '<meta name="description" content="Sourdough, rye…">',
+    '<meta property="og:image" content="…/og.png">',
+    '<link rel="canonical" href="https://…/menu">',
+    '<nav>',
+    '  <a href="/">Sunday Bakery</a> <a href="/menu">Menu</a>',
+    '</nav>',
+    '<main>',
+    '  <h1>Menu</h1>',
+    '  <p>Baked fresh each morning. When it is gone, it is gone.</p>',
+    '  <ul>',
+    '    <li><a href="/menu/country-sourdough">Country sourdough…',
+    '    <li><a href="/menu/dark-rye">Dark rye<br>A dense, malty rye…',
+    '    <li><a href="/menu/cardamom-bun">Cardamom morning bun…',
+    '  </ul>',
+    '</main>',
+  ];
+  function colorize(line) {
+    return line.replace(/(<\/?[a-zA-Z0-9]+)|"([^"]*)"|(>)|([^<>"]+)/g, (m, open, value, close, text) => {
+      if (open) return `<span class="t">${T(open)}</span>`;
+      if (value !== undefined) return `<span class="a">"${T(value)}"</span>`;
+      if (close) return '<span class="t">&gt;</span>';
+      return T(text);
+    });
+  }
+  const out = document.getElementById('out');
+  const stats = document.getElementById('stats');
+  const title = document.getElementById('rtitle');
+  // Frame timeline in seconds.
+  const termStart = 0.4, termStep = 0.32;
+  const htmlStart = termStart + term.length * termStep + 0.9, htmlStep = 0.14;
+  const end = htmlStart + html.length * htmlStep + 3.2;
+  window.duration = end;
+  window.setFrame = function (t) {
+    if (t < htmlStart - 0.4) {
+      title.textContent = 'dart run crawlable build';
+      const n = Math.max(0, Math.min(term.length, Math.floor((t - termStart) / termStep) + 1));
+      out.innerHTML = term.slice(0, n).map(([s, k]) =>
+        `<div class="line on ${k === 'g' ? 'good' : ''}" style="color:${k === 'c' ? 'var(--body)' : ''}">${T(s)}</div>`).join('');
+      stats.innerHTML = '<span>rendering every route in headless Chrome…</span>';
+    } else {
+      title.textContent = 'flutter build web + crawlable';
+      const n = Math.max(0, Math.min(html.length, Math.floor((t - htmlStart) / htmlStep) + 1));
+      out.innerHTML = html.map((s, i) => `<div class="line ${i < n ? 'on' : ''}">${colorize(s)}</div>`).join('');
+      stats.innerHTML = n >= html.length
+        ? '<span class="good">92 words</span><span class="good">8 links</span><span class="good">&lt;h1&gt; ✓</span><span class="good">own title, preview, JSON-LD</span>'
+        : '<span>writing HTML…</span>';
+    }
+  };
+  setFrame(end);
+</script>
+</body>
+</html>

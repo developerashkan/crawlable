@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Analyze and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib bin test tool example/lib
+      - run: flutter analyze
+      - run: flutter test
+
+  e2e:
+    name: End to end (build, prerender, open in Chrome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter pub get
+        working-directory: example
+      - name: Prerender the example and check it as a visitor and as a crawler
+        run: flutter test test/e2e_test.dart
+        env:
+          CRAWLABLE_E2E: '1'
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+      - name: Prerender a --wasm build too
+        working-directory: example
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: dart run crawlable build --flutter-arg=--wasm
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prerendered-example
+          path: |
+            example/build/web
+            example/build/crawlable-report.json
+
+  pana:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: dart pub global activate pana
+      - name: Score package
+        run: dart pub global run pana --no-warning --exit-code-threshold 10 .

@@ -1,0 +1,7 @@
+# Settings for `dart run crawlable build`. Flags on the command line win.
+base_url: https://sunday-bakery.example
+routes:
+  - /
+exclude:
+  - /admin/**
+preboot: hidden
